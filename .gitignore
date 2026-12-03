@@ -1,4 +1,15 @@
+# Clés API
 .env
-.DS_Store
-__pycache__/
+
+# Environnements virtuels
+.venv/
+venv/
+**/venv/
+
+# Fichiers temporaires Python
+**/__pycache__/
 *.pyc
+
+# Fichiers macOS
+.DS_Store
+**/.DS_Store
