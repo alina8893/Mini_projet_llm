@@ -1,7 +1,6 @@
 from fastapi import APIRouter, HTTPException
-from schemas.summarise import SummariseRequest, SummariseResponse
-from services.summarise import summarise_llm
-from services.chat import LLMServiceError
+from app.schemas.summarise import SummariseRequest, SummariseResponse
+from app.services.chat import LLMServiceError
 
 router = APIRouter(prefix="/summarise", tags=["summarise"])
 

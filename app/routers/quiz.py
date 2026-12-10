@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
-from schemas.quiz import QuizRequest, QuizResponse
-from services.quiz import generate_quiz
-from services.chat import LLMServiceError
+from app.schemas.quiz import QuizRequest, QuizResponse
+from app.services.quiz import generate_quiz
+from app.services.chat import LLMServiceError
 
 router = APIRouter(
     prefix="/quiz",

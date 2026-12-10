@@ -1,4 +1,4 @@
-from services.chat import ask_llm
+from app.services.chat import ask_llm
 
 
 def generate_quiz(request):

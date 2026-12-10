@@ -1,6 +1,6 @@
 from fastapi import APIRouter,HTTPException
-from schemas.chat import ChatRequest, ChatResponse
-from services.chat import ask_llm, LLMServiceError
+from app.schemas.chat import ChatRequest, ChatResponse
+from app.services.chat import ask_llm, LLMServiceError
 
 router=APIRouter(prefix="/chat",tags=["chat"])
 

@@ -1,4 +1,4 @@
-from services.chat import ask_llm
+from app.services.chat import ask_llm, LLMServiceError
 
 
 def summarise_llm(request):
