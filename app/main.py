@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from app.routers import chat, summarise, quiz, user
+from app.routers import chat, summarise, quiz, user, conversation, message
 from app.database import Base, engine
 from sqlalchemy.orm import Session
 from fastapi import FastAPI, Depends
@@ -19,6 +19,9 @@ app.include_router(chat.router)
 app.include_router(summarise.router)
 app.include_router(quiz.router)
 app.include_router(user.router)
+app.include_router(conversation.router)
+app.include_router(message.router)
+
 
 @app.get("/health")
 def health_check():

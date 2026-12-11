@@ -36,5 +36,5 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
     user = crud.get_user(db, user_id)
     if not user:
         raise HTTPException(404, "User not found")
-    crud.delete_user(db, user)
+    crud.delete_user(db, user_id)
     return {"delete": True}
