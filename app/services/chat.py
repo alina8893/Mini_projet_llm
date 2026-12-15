@@ -1,7 +1,10 @@
+
 import os
 import time
 from dotenv import load_dotenv
 from groq import Groq, APIStatusError, APIConnectionError
+from sqlalchemy.orm import Session
+from app import crud
 
 load_dotenv()
 
@@ -12,11 +15,11 @@ class LLMServiceError(Exception):
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
+
 MODELS = [
     "llama-3.1-8b-instant",
     "openai/gpt-oss-20b",
     "openai/gpt-oss-120b",
-   
 ]
 
 RETRY_CODES = (429, 500, 502, 503, 504)
@@ -27,11 +30,14 @@ SYSTEM_PROMPT = (
 )
 
 
-def ask_llm(message, system_prompt=SYSTEM_PROMPT, max_tokens=1000):
+def ask_llm(
+    history,
+    system_prompt=SYSTEM_PROMPT,
+    max_tokens=1000
+):
     messages = [
-        {"role": "system", "content": system_prompt},
-        {"role": "user", "content": message},
-    ]
+        {"role": "system", "content": system_prompt}
+    ] + history
 
     for model in MODELS:
         for attempt in range(3):
@@ -62,3 +68,20 @@ def ask_llm(message, system_prompt=SYSTEM_PROMPT, max_tokens=1000):
                 time.sleep(2 * (attempt + 1))
 
     raise LLMServiceError("AI service is busy")
+
+
+def build_history(
+    db: Session,
+    conversation_id: int
+):
+    rows = crud.get_messages_by_conversation(
+        db, conversation_id
+    )
+
+    return [
+        {
+            "role": m.role,
+            "content": m.content
+        }
+        for m in rows
+    ]

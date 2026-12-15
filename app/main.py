@@ -11,6 +11,8 @@ from app.schemas.user import UserCreate, UserUpdate, UserOut
 
 
 
+
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Mini Projet LLM") 
@@ -21,6 +23,7 @@ app.include_router(quiz.router)
 app.include_router(user.router)
 app.include_router(conversation.router)
 app.include_router(message.router)
+
 
 
 @app.get("/health")

@@ -2,12 +2,15 @@ from sqlalchemy.orm import Session
 from app.models.message import Message
 from app.models.conversation import Conversation
 
-def create_message(db: Session, conversation_id: int, content: str) -> Message:
-    message = Message(conversation_id=conversation_id,content=content)
-    db.add(message) #ajoute en mémoire
-    db.commit() # enregistre dans la base de données
-    db.refresh(message) # récupère l'objet mis à jour depuis la base de données
-    return message
+def create_message(db: Session, role: str,
+        content: str, conversation_id: int):
+    msg = Message(role=role, content=content,
+        conversation_id=conversation_id)
+    db.add(msg)
+    db.commit()
+    db.refresh(msg)
+    return msg
+
 
 def get_messages(db: Session) -> list[Message]:
     return db.query(Message).all()  
@@ -16,7 +19,14 @@ def get_message(db: Session, message_id: int) -> Message:
     return db.query(Message).filter(Message.id == message_id).first()   
 
 def get_conversation_messages(db: Session, conversation_id: int) -> list[Message]:
-    return db.query(Message).filter(Message.conversation_id == conversation_id).all()   
+    return db.query(Message).filter(Message.conversation_id == conversation_id).all()
+
+def get_messages_by_conversation(
+    db: Session,
+    conversation_id: int) -> list[Message]:
+    return db.query(Message).filter(
+        Message.conversation_id == conversation_id
+    ).order_by(Message.id).all()   
 
 def get_filtered_messages(
     db: Session,
