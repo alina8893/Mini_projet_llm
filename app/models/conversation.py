@@ -15,3 +15,15 @@ class Conversation(Base):
         "User", back_populates="conversation")
     messages = relationship(
         "Message", back_populates="conversation")
+
+   
+    messages = relationship(
+    "Message",
+    back_populates="conversation",
+    cascade="all, delete-orphan")
+
+    messages = relationship(
+        "Message",
+        back_populates="conversation",
+        cascade="all, delete-orphan"
+    )

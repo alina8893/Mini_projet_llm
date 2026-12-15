@@ -6,6 +6,7 @@ from typing import List
 from app.database import get_db
 from app import crud
 from app.schemas.message import MessageCreate, MessageUpdate, MessageOut
+from typing import List, Optional
 
 router = APIRouter(prefix="/messages", tags=["messages"])
 
@@ -27,6 +28,13 @@ def get_message(message_id: int, db: Session = Depends(get_db)):
         raise HTTPException(404, detail="Message not found")
     return message
 
+@router.get("/filter", response_model=List[MessageOut])
+def get_filtered_messages(
+    message_id: Optional[int] = None,
+    user_id: Optional[int] = None,
+    db: Session = Depends(get_db)
+):
+    return crud.get_filtered_messages(db, message_id, user_id)
 
 @router.get("/conversation/{conversation_id}", response_model=List[MessageOut])
 def get_conversation_messages(conversation_id: int, db: Session = Depends(get_db)):
@@ -48,3 +56,4 @@ def delete_message(message_id: int, db: Session = Depends(get_db)):
         raise HTTPException(404, detail="Message not found")
     crud.delete_message(db, message_id)
     return {"delete": True}
+
